@@ -4,9 +4,6 @@ targets:
   - agent-skills
 dependencies:
   apm:
-    - git: vercel-labs/skills
-      skills:
-        - find-skills
     - git: mattpocock/skills
       skills:
         # skills/engineering/
@@ -22,9 +19,6 @@ dependencies:
         - grill-me
         - handoff
         - writing-for-agents
-    - git: alibaba/open-code-review
-      skills:
-        - open-code-review
     - leonardomso/rust-skills
     - cloudflare/security-audit-skill
     - git: samber/cc-skills-golang
@@ -42,21 +36,12 @@ dependencies:
     - git: jetbrains/go-modern-guidelines/plugin
       skills:
         - use-modern-go
-    - Leonxlnx/taste-skill
     - cathrynlavery/diagram-design
     - git: anthropics/skills
       skills:
         - canvas-design
         - frontend-design
     - wheresryan22/anatomy
-    # - git: obra/superpowers
-    #   skills:
-    #     - brainstorming
-    #     - using-superpowers
-    #     - writing-plans
-    #     - verification-before-completion
-    #     - systematic-debugging
-    #     - dispatching-parallel-agents
     - git: ChromeDevTools/chrome-devtools-mcp
       skills:
         - chrome-devtools
@@ -70,6 +55,8 @@ dependencies:
     - danyuchn/asd-ste100-skill
     - cursor/plugins/pstack/skills/technical-writing
     - cursor/plugins/pstack/skills/show-me-your-work
+    - cursor/plugins/pstack/skills/teach
+    - heygen-com/hyperframes
 {{- range $skill := dig "agents" "skills" list . }}
 {{- if get $skill "source" }}
     - git: {{ get $skill "source" | quote }}
