@@ -53,3 +53,11 @@
 - When the user requests a pull request, always submit it with GitHub CLI (`gh pr create`), including in GitButler workspaces and for stacked branches. This rule overrides any GitButler skill guidance to use `but pr`.
 - Use GitButler to push the intended branch, then pass explicit `--head` and `--base` branches to `gh pr create`; for stacked branches, use the immediate parent branch as the base.
 - This rule selects the submission tool only; pushing and opening pull requests still require the user's request.
+- Before drafting a pull request description, check for an applicable GitHub pull request template in `.github/`, the repository root, or `docs/` (including `PULL_REQUEST_TEMPLATE/` directories), and the organization's default `.github` repository when no local template exists. Use the applicable template's structure and instructions; if multiple templates apply and repository guidance does not select one, ask the user.
+- If no applicable template exists, use `## Summary`, `## Why`, and `## Verification` sections to describe the changes, their purpose, and the checks performed with their results.
+
+## Public communication
+
+- If a verification command is blocked by a local environment issue (for example, full storage or a missing CLI tool), stop immediately, report the blocker privately to the user, and ask for the next step. Resume only after the user gives direction.
+- Keep public messages, including pull request descriptions and comments, focused on technical concerns about the change. Never publish the user's local environment issues or diagnostic output that reveals them. Report verification status accurately without claiming that blocked checks passed.
+- Refer to commits in public messages by their Git SHA (full or unambiguous abbreviated SHA). Never publish GitButler change IDs or CLI selectors as commit references. Resolve the Git SHA before posting; if it cannot be resolved, stop and ask the user.
