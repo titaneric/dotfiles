@@ -271,6 +271,7 @@ load_plugins {
 // Font for the native window opened with `zellij terminal`.
 terminal {
     font "monospace"
+    font_weight "bold"
 }
 web_client {
     font "monospace"
