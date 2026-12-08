@@ -60,6 +60,13 @@ jobs:
             exit 1
           fi
 
+      - name: Install Zellij
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          brew install zellij
+
       - name: Prepare fake home
         shell: bash
         run: |
@@ -85,6 +92,15 @@ jobs:
           set -euo pipefail
           fish -n "$HOME/.config/fish/config.fish"
           test ! -e "$HOME/Brewfile-company"
+
+      - name: Check public Zellij config
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          HOME: ${{ runner.temp }}/home
+        run: |
+          set -euo pipefail
+          zellij --config "$HOME/.config/zellij/config.kdl" setup --check
 
       - name: Check public APM manifest
         shell: bash
