@@ -268,11 +268,11 @@ plugins {
 // eg. "https://example.com/my-plugin.wasm"
 load_plugins {
 }
-// Match Alacritty's default font on macOS in the native terminal window.
+// Use Alacritty's macOS font with a heavier weight for a closer visual match.
 terminal {
     font "Menlo"
     font_size 11.25
-    font_weight "regular"
+    font_weight "medium"
 }
 web_client {
     font "monospace"
