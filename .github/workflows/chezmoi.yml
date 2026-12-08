@@ -234,7 +234,7 @@ jobs:
           ruby -e '
             require "json"
             config = JSON.parse(File.read(ENV.fetch("HOME") + "/.config/opencode/opencode.json"))
-            abort "Missing sample provider model" unless config.dig("providers", "example-gateway", "models").is_a?(Hash) && config.dig("providers", "example-gateway", "models").key?("example-model")
+            abort "Missing sample provider model" unless config.dig("providers", "ai-gateway", "models").is_a?(Hash) && config.dig("providers", "ai-gateway", "models").key?("gpt-6.1-sol")
             abort "Missing sample MCP server" unless config.dig("mcp", "servers").is_a?(Hash) && config.dig("mcp", "servers").key?("internal-docs")
           '
           grep -q 'example-user' "$HOME/.gitconfig-company"
