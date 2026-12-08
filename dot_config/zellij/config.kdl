@@ -268,10 +268,11 @@ plugins {
 // eg. "https://example.com/my-plugin.wasm"
 load_plugins {
 }
-// Font for the native window opened with `zellij terminal`.
+// Match Alacritty's default font on macOS in the native terminal window.
 terminal {
-    font "monospace"
-    font_weight "bold"
+    font "Menlo"
+    font_size 11.25
+    font_weight "regular"
 }
 web_client {
     font "monospace"
