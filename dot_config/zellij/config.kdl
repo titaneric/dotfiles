@@ -273,6 +273,27 @@ terminal {
     font "Menlo"
     font_size 11.25
     font_weight "medium"
+    // Alacritty's default foreground, background, and ANSI palette.
+    theme {
+        foreground "#d8d8d8"
+        background "#181818"
+        black "#181818"
+        red "#ac4242"
+        green "#90a959"
+        yellow "#f4bf75"
+        blue "#6a9fb5"
+        magenta "#aa759f"
+        cyan "#75b5aa"
+        white "#d8d8d8"
+        bright_black "#6b6b6b"
+        bright_red "#c55555"
+        bright_green "#aac474"
+        bright_yellow "#feca88"
+        bright_blue "#82b8c8"
+        bright_magenta "#c28cb8"
+        bright_cyan "#93d3c3"
+        bright_white "#f8f8f8"
+    }
 }
 web_client {
     font "monospace"
